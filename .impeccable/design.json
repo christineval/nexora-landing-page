@@ -1,0 +1,26 @@
+{
+  "name": "Nexora Landing",
+  "source": ["tailwind.config.js", "src/styles/index.css", "DESIGN.md"],
+  "tokens": {
+    "colors": {
+      "ink": "#17213b",
+      "muted": "#5a657c",
+      "violet": "#6d4de6",
+      "lilac": "#f0ecff",
+      "paper": "#f6f7fb",
+      "line": "#e6e8f0",
+      "midnight": "#101b33",
+      "slatecard": "#1d2a48"
+    },
+    "fonts": { "sans": ["Inter", "sans-serif"] },
+    "shadows": {
+      "dashboard": "0 30px 80px rgba(23, 33, 59, 0.12)",
+      "card": "0 18px 36px rgba(23, 33, 59, 0.055)"
+    }
+  },
+  "principles": [
+    "One connected workspace positioning; OCR featured, not headline (PRODUCT.md)",
+    "No fabricated evidence: no invented testimonials, pricing, or metrics",
+    "Dashboard figures are illustrative only"
+  ]
+}
