@@ -10,7 +10,7 @@ web
 
 Confirmed in the init interview: the primary user is the owner of a growing business, managing day-to-day operations. Their job is to keep inventory, sales, purchasing, customers, and finance organised together, with less manual work and clearer decisions, rather than switching between spreadsheets and disconnected tools (current site copy: `src/sections/Hero.jsx`, `src/sections/Features.jsx`).
 
-Open decisions — not established by the repository or the interview, and not to be invented: the target industry or industries, business size beyond "growing businesses", and geography or market. The peso amounts in the dashboard preview are illustrative only (see Evidence on Hand) and are not evidence of a market.
+Open decisions — not established by the repository or the interview, and not to be invented: the target industry or industries, business size beyond "growing businesses", and geography or market. The peso amounts in the hero receipt demo (`src/components/ReceiptLedger.jsx`) are illustrative only (see Evidence on Hand) and are not evidence of a market.
 
 ## Product Purpose
 
@@ -45,8 +45,8 @@ Confirmed capabilities described in the current copy and data layer (`src/data/l
 
 Observed current-code constraints (repository evidence, not interview confirmations):
 
-- The contact modal does not transmit anywhere yet: submitting it logs the form data to the console and shows an alert (`src/sections/Contact.jsx`). No backend delivery exists in this codebase.
-- No real registration URL is wired in: `VITE_GET_STARTED_URL` is documented only as a placeholder in `README.md` and `.env.example`, and is not referenced in `src/`. The hero "Explore Nexora" button currently links to `https://nexora-psi-inky.vercel.app/` (`src/sections/Hero.jsx`). The real registration/onboarding destination remains an open decision.
+- The contact modal collects name, email, phone, and message, with labelled fields, an initial focus on the name field, Escape/backdrop close, and a focus trap, but it has no backend delivery: submitting shows an honest "form isn't connected yet" notice instead of a fake success (`src/sections/Contact.jsx`).
+- No real registration URL is wired in: `VITE_GET_STARTED_URL` is documented in `README.md` and `.env.example`; `src/config/site.js` falls back to the deployed app URL `https://nexora-psi-inky.vercel.app/`; the hero primary CTA ("Open the Nexora app") uses `siteConfig.getStartedUrl` (`src/sections/Hero.jsx`, `src/config/site.js`). The real registration/onboarding destination remains an open decision.
 - Terminology to preserve: Nexora, inventory movements, opening balances, walk-in sale/customer, ledger entries, supplier receipt scanning/OCR.
 
 Open decisions: the real registration URL and contact-form delivery (above); any pricing, licensing, or deployment claims beyond the documented Vercel/Vite setup. No product-specific accessibility standard or user need was established in this init — do not claim one.
@@ -56,7 +56,7 @@ Open decisions: the real registration URL and contact-form delivery (above); any
 - Name: Nexora, written "nexora" in the wordmark (`src/components/Brand.jsx`, `src/config/site.js`).
 - Taglines in current copy: "Business operations, thoughtfully connected." and "One platform. Every business operation." (`index.html`, `src/sections/Hero.jsx`, `src/sections/Closing.jsx`).
 - Assets on hand: `public/logo/nexora-logo.png` (favicon/logo, `index.html`) and `public/video/nexora.mp4` (OCR receipt-scanning demo, `src/sections/HowItWorks.jsx`).
-- Source reference: this page is a responsive implementation of the Figma design linked in `README.md`.
+- Source reference: this page is a responsive implementation of the [Nexora ERP landing page on Figma](https://www.figma.com/design/12FKTmFr5kcqT7ab0EWuIs/Nexora-%E2%80%94-ERP-Landing-Page?node-id=1-2) (link in `README.md`).
 
 No binding visual constraint was volunteered during init; visual worlds are not recorded here.
 
@@ -64,7 +64,7 @@ No binding visual constraint was volunteered during init; visual worlds are not 
 
 Confirmed in the init interview and verified in the repository: there are no testimonials, named customers or customer logos, case studies, pricing, benchmarks, press coverage, or measured results on hand. Future work must not fabricate any of these.
 
-- The hero dashboard preview shows illustrative numbers, not live ERP data (`README.md`, `src/components/DashboardPreview.jsx`).
+- The hero receipt demo (`src/components/ReceiptLedger.jsx`) is illustrative and interactive only: peso amounts and demo products, not live ERP data (`README.md`, `src/components/ReceiptLedger.jsx`).
 - Real content on hand: the current landing-page copy and capability/benefit/process data in `src/data/landingData.js`, the OCR demo video at `public/video/nexora.mp4`, the logo at `public/logo/nexora-logo.png`, and the external Figma source linked from `README.md`.
 
 ## Product Principles

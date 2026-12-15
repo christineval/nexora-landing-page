@@ -1,64 +1,137 @@
-import { ArrowRight, Boxes, ChartNoAxesColumn, ClipboardList, ReceiptText, TrendingUp, Users } from 'lucide-react';
+﻿import { useState } from 'react';
+import {
+  ArrowDown,
+  Boxes,
+  ChartNoAxesColumn,
+  ClipboardList,
+  ReceiptText,
+  TrendingUp,
+  Users,
+} from 'lucide-react';
 import { landingContent } from '../data/landingData';
-import SectionIntro from '../components/SectionIntro';
+import ReceiptLedger from '../components/ReceiptLedger';
 
 const icons = { Boxes, TrendingUp, ClipboardList, Users, ReceiptText, ChartNoAxesColumn };
-const flowSteps = ['Receipt', 'Review', 'Match', 'Stock'];
+const labels = {
+  inventory: 'Inventory',
+  sales: 'Sales',
+  purchasing: 'Purchasing',
+  customers: 'Customers',
+  finance: 'Finance',
+  reports: 'Reports',
+};
+const contexts = {
+  inventory: [
+    'Products & opening balances',
+    'Stock movements & their source',
+    'Item availability',
+  ],
+  sales: ['Sales orders', 'Walk-in customers', 'Transaction history'],
+  purchasing: [
+    'Upload a supplier receipt',
+    'Review & match products',
+    'Update inventory',
+  ],
+  customers: [
+    'Important customer details',
+    'Organized records',
+    'Available when you need them',
+  ],
+  finance: ['Ledger entries', 'Business operations', 'Clearer recordkeeping'],
+  reports: ['Sales & purchases', 'Stock trends', 'Operational insights'],
+};
 
 export default function Features() {
+  const features = landingContent.getFeatures();
+  const [activeId, setActiveId] = useState('inventory');
+  const active = features.find((feature) => feature.id === activeId);
+  const ActiveIcon = icons[active.icon];
+
   return (
-    <section id="product" className="mx-auto max-w-[1440px] scroll-mt-20 px-6 pb-24 pt-20 md:px-[84px]">
-      <SectionIntro
-        title="Everything your business needs, connected."
-        description="Manage day-to-day operations without switching between spreadsheets and disconnected tools."
-      />
-      <div className="mt-12 grid gap-5 md:grid-cols-3">
-        {[...landingContent.getFeatures()]
-          .sort((a, b) => (a.id === 'purchasing' ? -1 : b.id === 'purchasing' ? 1 : 0))
-          .map((feature) => {
-          const Icon = icons[feature.icon];
-          const isReceipt = feature.id === 'purchasing';
-          return (
-            <article
-              key={feature.id}
-              className={`rounded-3xl border border-line bg-white p-7 shadow-soft transition-shadow hover:shadow-card ${
-                isReceipt ? 'md:col-span-2 md:row-span-2 md:p-9' : ''
-              }`}
-            >
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-lilac text-violet">
-                <Icon size={22} strokeWidth={2} aria-hidden="true" />
-              </span>
-              <h3
-                className={`mt-6 font-extrabold tracking-tight text-ink ${
-                  isReceipt ? 'text-[26px] leading-tight' : 'text-[20px]'
-                }`}
-              >
-                {feature.title}
-              </h3>
-              <p
-                className={`mt-3 leading-relaxed text-muted ${
-                  isReceipt ? 'max-w-xl text-[16px]' : 'text-[15px]'
-                }`}
-              >
-                {feature.description}
+    <section id="product" className="atlas-product" aria-labelledby="product-title">
+      <div className="atlas-shell">
+        <div className="map-heading">
+          <h2 id="product-title">
+            Everything your business
+            <br className="hidden sm:block" /> needs, connected.
+          </h2>
+          <p>
+            Manage day-to-day operations without switching between spreadsheets and
+            disconnected tools.
+          </p>
+        </div>
+        <div className="operations-map">
+          <div className="map-stations" aria-label="Explore Nexora capabilities">
+            {features.map((feature) => {
+              const Icon = icons[feature.icon];
+              const selected = feature.id === activeId;
+              return (
+                <button
+                  key={feature.id}
+                  type="button"
+                  className={`map-station ${selected ? 'is-active' : ''}`}
+                  aria-pressed={selected}
+                  aria-controls="operation-detail"
+                  onClick={() => setActiveId(feature.id)}
+                >
+                  <Icon size={25} strokeWidth={1.6} aria-hidden="true" />
+                  <span>{labels[feature.id]}</span>
+                  <span className="station-dot" aria-hidden="true" />
+                </button>
+              );
+            })}
+          </div>
+          <div className="map-junction" aria-hidden="true">
+            <span>One connected workspace</span>
+            <ArrowDown size={18} />
+          </div>
+        </div>
+        <div
+          id="operation-detail"
+          className="operation-detail"
+          role="region"
+          aria-label="Selected capability"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <div className="operation-copy">
+            <ActiveIcon aria-hidden="true" size={27} strokeWidth={1.6} />
+            <h3>{active.title}</h3>
+            <p>{active.description}</p>
+          </div>
+          <ul className="operation-context">
+            {contexts[activeId].map((context) => (
+              <li key={context}>
+                <span>{context}</span>
+                <span className="context-dot" aria-hidden="true" />
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p className="map-hint">Choose an operation above to explore your workspace.</p>
+        {activeId === 'purchasing' && (
+          <div className="purchasing-proof">
+            <ReceiptLedger />
+            <figure>
+              <h3>Watch a receipt become stock</h3>
+              <p>
+                The real flow, start to finish: scan a supplier receipt, review what OCR
+                captured, match the products, and update inventory.
               </p>
-              {isReceipt && (
-                <ol className="mt-7 flex flex-wrap items-center gap-2" aria-label="Receipt scanning steps">
-                  {flowSteps.map((step, index) => (
-                    <li key={step} className="flex items-center gap-2">
-                      <span className="rounded-full bg-violet px-3.5 py-1.5 text-[12px] font-bold text-white">
-                        {step}
-                      </span>
-                      {index < flowSteps.length - 1 && (
-                        <ArrowRight aria-hidden="true" size={14} className="text-violet" />
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              )}
-            </article>
-          );
-        })}
+              <video
+                src="/video/nexora.mp4"
+                muted
+                playsInline
+                controls
+                preload="metadata"
+                aria-label="Demo of scanning a supplier receipt with OCR, matching products and updating inventory"
+              />
+              <figcaption>
+                Supplier receipt → OCR → Review &amp; match → Stock updated
+              </figcaption>
+            </figure>
+          </div>
+        )}
       </div>
     </section>
   );

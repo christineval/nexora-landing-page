@@ -5,32 +5,20 @@ primary_target: "src/App.jsx"
 related_targets: []
 ---
 
-# Surfaces
+# Surface
 
-Single-page marketing site (Persuade). Sections in render order (`src/App.jsx`):
-Header/Hero -> Features -> Benefits -> HowItWorks -> Closing/Contact -> Footer.
-
-Audience: growing-business owner managing day-to-day operations. Job: believe one workspace
-replaces spreadsheets/disconnected tools. Proof: supplier receipt OCR lines becoming inventory
-(interactive demo + real OCR video). No invented customers, metrics, pricing, or prices beyond
-clearly illustrative demo lines. Copy, facts, links, app URL and contact behaviour stay as-is
-(user-confirmed).
+Nexora landing page, Persuade. Preserve existing product copy, links and contact behavior. All six ERP capabilities receive equal prominence, as confirmed by the user. Code-led build; user said continue after the atlas proposal.
 
 ## Direction contract
 
-THESIS: A supplier receipt, scanned in Nexora, writes the stock ledger itself — shown, not
-claimed, inside a committed purple modern world. Refuses the static dashboard-mock hero and
-the vermilion counter-paper look of the incumbent build.
-OWN-WORLD: Purple modern (user pin: "keep the color purple and the modern design in
-redesigning"): deep violet field carrying the hero and benefits band, lilac/white surfaces,
-ink-navy text, soft 18-24px radii, offset soft shadows, Inter for UI/headlines, tabular
-figures only where data needs them. No cream/vermilion, no sharp ruled borders.
-STORY: Owner reads the one-platform claim -> picks a receipt line in the demo -> sees that
-exact line land in stock -> understands connected records -> opens the app / contacts.
-FEATURES: bento with supplier-receipt scanning featured wide; BENEFITS: violet band of plain
-statements; HOW IT WORKS: sequenced steps + real OCR video framed as evidence.
-FIRST VIEWPORT: Violet-drenched hero; headline, subcopy and primary action top-left;
-wide interactive receipt->ledger panel in the hero at working scale; clicking a receipt
-line highlights its ledger row (the one authored interaction).
-FORM: Candidate 3 of grounded list (violet hero + demo panel), seed:ac851b9d39dadefa.
+THESIS: A connected business atlas makes six operations legible as one workspace, replacing the split demo hero and bento grid.
+
+OWN-WORLD: Exact incumbent violet, deep purple, lilac, paper and navy. Oversized Inter preserves the explicitly proposed typography. Open columns, fine routes, restrained corners and broad purple fields; daytime reading on a business owner's screen determines the light introductory surface.
+
+STORY: Read the platform claim, choose any of six equal operations, discover its existing description and documented context, inspect purchasing proof, then open the app or contact.
+
+FIRST VIEWPORT: Pale introduction with a large left-aligned headline and adjacent compact copy/action. A wide deep-purple atlas follows directly, six equal stations connected to one workspace. Signature interaction: selecting a station moves the route highlight and replaces the detail region; 220ms ease-out color and line transitions, no hidden entrance content. Mobile stacks the stations in a two-column map before details.
+
+FORM: Candidate 4, editorial business atlas; seed:0841ea366f1cb519. No catalog challengers because telemetry was disabled.
+
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

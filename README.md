@@ -31,13 +31,3 @@ npm run preview
 - `src/styles/`: Tailwind CSS setup
 
 React UI is built with composable function components; OOP is applied where it is useful (content domain/repository), rather than forcing React views into classes.
-
-## Deploy to Vercel
-
-1. Push this directory to GitHub.
-2. In Vercel, **Add New → Project**, import the repository.
-3. Framework preset: **Vite**. Build: `npm run build`. Output directory: `dist`.
-4. Optionally set `VITE_GET_STARTED_URL` to your real registration URL.
-5. Deploy. `vercel.json` contains matching defaults.
-
-**Before launch:** The example dashboard shows illustrative numbers, not live ERP data. The Get started button points to the page's final call-to-action section by default. Set `VITE_GET_STARTED_URL` to the real sign-up page when your backend is ready; avoid pointing it at an unrelated destination.
