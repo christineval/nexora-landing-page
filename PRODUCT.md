@@ -1,6 +1,3 @@
-# Product
-
-<!-- impeccable:product-schema 1 -->
 
 ## Platform
 
@@ -8,7 +5,7 @@ web
 
 ## Users
 
-Confirmed in the init interview: the primary user is the owner of a growing business, managing day-to-day operations. Their job is to keep inventory, sales, purchasing, customers, and finance organised together, with less manual work and clearer decisions, rather than switching between spreadsheets and disconnected tools (current site copy: `src/sections/Hero.jsx`, `src/sections/Features.jsx`).
+the primary user is the owner of a growing business, managing day-to-day operations. Their job is to keep inventory, sales, purchasing, customers, and finance organised together, with less manual work and clearer decisions, rather than switching between spreadsheets and disconnected tools (current site copy: `src/sections/Hero.jsx`, `src/sections/Features.jsx`).
 
 Open decisions — not established by the repository or the interview, and not to be invented: the target industry or industries, business size beyond "growing businesses", and geography or market. The peso amounts in the hero receipt demo (`src/components/ReceiptLedger.jsx`) are illustrative only (see Evidence on Hand) and are not evidence of a market.
 
@@ -20,7 +17,7 @@ No measured success metric is on hand. Those stated outcomes are the current pro
 
 ## Positioning
 
-Confirmed in the init interview: one connected workspace for all essential business operations, as opposed to spreadsheets, multiple files, and disconnected tools. The connective mechanism described in the copy is that operational records stay tied together — inventory movements show the source of stock changes, ledger entries are tied to business operations, and reports draw on organised sales, purchase, and stock data (`src/data/landingData.js`).
+one connected workspace for all essential business operations, as opposed to spreadsheets, multiple files, and disconnected tools. The connective mechanism described in the copy is that operational records stay tied together — inventory movements show the source of stock changes, ledger entries are tied to business operations, and reports draw on organised sales, purchase, and stock data (`src/data/landingData.js`).
 
 Supplier receipt scanning with OCR is a featured capability, not the confirmed headline position: upload a supplier receipt, let OCR capture the supplier, products, quantities, and prices, review the details, match or add products, then update inventory without retyping every line (`src/data/landingData.js`; demo at `public/video/nexora.mp4`).
 
